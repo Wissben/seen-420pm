@@ -1,0 +1,23 @@
+# --- Keep private chats private -------------------------------------------
+# Your real WhatsApp export — never push it. The committed demo is sample_chat.txt.
+_chat.txt
+# Any other export dropped in (WhatsApp names them "WhatsApp Chat with ...").
+WhatsApp*.txt
+*chat*.txt
+!sample_chat.txt
+
+# --- Python / uv ----------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.python-version
+
+# --- Local Claude Code settings -------------------------------------------
+.claude/settings.local.json
+
+# --- Editor / OS noise ----------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

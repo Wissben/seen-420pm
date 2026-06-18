@@ -1,0 +1,536 @@
+{
+  "generated_at": "2026-06-18 15:50:21",
+  "total_messages": 53,
+  "messages": [
+    {
+      "timestamp": 1767341650,
+      "datetime": "2026-01-02 09:14:10",
+      "sender": "Alex",
+      "text": "morning",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 7,
+      "word_count": 1
+    },
+    {
+      "timestamp": 1767341654,
+      "datetime": "2026-01-02 09:14:14",
+      "sender": "Alex",
+      "text": "you alive?",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 10,
+      "word_count": 2
+    },
+    {
+      "timestamp": 1767350842,
+      "datetime": "2026-01-02 11:47:22",
+      "sender": "Sam",
+      "text": "yeah sorry was asleep",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 21,
+      "word_count": 4
+    },
+    {
+      "timestamp": 1767350875,
+      "datetime": "2026-01-02 11:47:55",
+      "sender": "Alex",
+      "text": "it's almost noon",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 16,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767350881,
+      "datetime": "2026-01-02 11:48:01",
+      "sender": "Alex",
+      "text": "anyway. lunch?",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 14,
+      "word_count": 2
+    },
+    {
+      "timestamp": 1767350889,
+      "datetime": "2026-01-02 11:48:09",
+      "sender": "Alex",
+      "text": "that new ramen place",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 20,
+      "word_count": 4
+    },
+    {
+      "timestamp": 1767360700,
+      "datetime": "2026-01-02 14:31:40",
+      "sender": "Sam",
+      "text": "ok",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 2,
+      "word_count": 1
+    },
+    {
+      "timestamp": 1767360708,
+      "datetime": "2026-01-02 14:31:48",
+      "sender": "Alex",
+      "text": "\"ok\" she says. THREE HOURS LATER",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 32,
+      "word_count": 6
+    },
+    {
+      "timestamp": 1767360712,
+      "datetime": "2026-01-02 14:31:52",
+      "sender": "Alex",
+      "text": "i already ate",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 13,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767360735,
+      "datetime": "2026-01-02 14:32:15",
+      "sender": "Sam",
+      "text": "😭",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 1,
+      "word_count": 1
+    },
+    {
+      "timestamp": 1767360760,
+      "datetime": "2026-01-02 14:32:40",
+      "sender": "Sam",
+      "text": "image omitted",
+      "is_call": false,
+      "is_media": true,
+      "char_count": 13,
+      "word_count": 2
+    },
+    {
+      "timestamp": 1767360778,
+      "datetime": "2026-01-02 14:32:58",
+      "sender": "Alex",
+      "text": "is that a picture of YOUR lunch",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 31,
+      "word_count": 7
+    },
+    {
+      "timestamp": 1767360782,
+      "datetime": "2026-01-02 14:33:02",
+      "sender": "Alex",
+      "text": "the betrayal",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 12,
+      "word_count": 2
+    },
+    {
+      "timestamp": 1767373811,
+      "datetime": "2026-01-02 18:10:11",
+      "sender": "Sam",
+      "text": "don't be dramatic",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 17,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767373844,
+      "datetime": "2026-01-02 18:10:44",
+      "sender": "Alex",
+      "text": "i will be exactly as dramatic as i want to be",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 45,
+      "word_count": 11
+    },
+    {
+      "timestamp": 1767423729,
+      "datetime": "2026-01-03 08:02:09",
+      "sender": "Alex",
+      "text": "ok serious question",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 19,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767423734,
+      "datetime": "2026-01-03 08:02:14",
+      "sender": "Alex",
+      "text": "who replies faster, me or you",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 29,
+      "word_count": 6
+    },
+    {
+      "timestamp": 1767423739,
+      "datetime": "2026-01-03 08:02:19",
+      "sender": "Alex",
+      "text": "be honest",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 9,
+      "word_count": 2
+    },
+    {
+      "timestamp": 1767441330,
+      "datetime": "2026-01-03 12:55:30",
+      "sender": "Sam",
+      "text": "me obviously",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 12,
+      "word_count": 2
+    },
+    {
+      "timestamp": 1767441341,
+      "datetime": "2026-01-03 12:55:41",
+      "sender": "Alex",
+      "text": "it took you almost 5 HOURS to type two words",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 44,
+      "word_count": 10
+    },
+    {
+      "timestamp": 1767441345,
+      "datetime": "2026-01-03 12:55:45",
+      "sender": "Alex",
+      "text": "i'm building a chart",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 20,
+      "word_count": 4
+    },
+    {
+      "timestamp": 1767441348,
+      "datetime": "2026-01-03 12:55:48",
+      "sender": "Alex",
+      "text": "you will lose",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 13,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767441390,
+      "datetime": "2026-01-03 12:56:30",
+      "sender": "Sam",
+      "text": "charts can be wrong",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 19,
+      "word_count": 4
+    },
+    {
+      "timestamp": 1767441395,
+      "datetime": "2026-01-03 12:56:35",
+      "sender": "Alex",
+      "text": "not this one",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 12,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767442502,
+      "datetime": "2026-01-03 13:15:02",
+      "sender": "Sam",
+      "text": "Voice call 22 min",
+      "is_call": true,
+      "is_media": false,
+      "char_count": 17,
+      "word_count": 4
+    },
+    {
+      "timestamp": 1767444018,
+      "datetime": "2026-01-03 13:40:18",
+      "sender": "Alex",
+      "text": "good call. you still lose on text tho",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 37,
+      "word_count": 8
+    },
+    {
+      "timestamp": 1767444025,
+      "datetime": "2026-01-03 13:40:25",
+      "sender": "Sam",
+      "text": "🙄",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 1,
+      "word_count": 1
+    },
+    {
+      "timestamp": 1767517200,
+      "datetime": "2026-01-04 10:00:00",
+      "sender": "Sam",
+      "text": "morning! see i replied first today",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 34,
+      "word_count": 6
+    },
+    {
+      "timestamp": 1767517205,
+      "datetime": "2026-01-04 10:00:05",
+      "sender": "Sam",
+      "text": "where are you",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 13,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767517208,
+      "datetime": "2026-01-04 10:00:08",
+      "sender": "Sam",
+      "text": "hello?",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 6,
+      "word_count": 1
+    },
+    {
+      "timestamp": 1767517211,
+      "datetime": "2026-01-04 10:00:11",
+      "sender": "Sam",
+      "text": "HELLO",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 5,
+      "word_count": 1
+    },
+    {
+      "timestamp": 1767519830,
+      "datetime": "2026-01-04 10:43:50",
+      "sender": "Alex",
+      "text": "lol the one time i'm 40 min late you write a novel",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 50,
+      "word_count": 12
+    },
+    {
+      "timestamp": 1767519835,
+      "datetime": "2026-01-04 10:43:55",
+      "sender": "Alex",
+      "text": "i was at the gym",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 16,
+      "word_count": 5
+    },
+    {
+      "timestamp": 1767519841,
+      "datetime": "2026-01-04 10:44:01",
+      "sender": "Sam",
+      "text": "sure you were",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 13,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767519849,
+      "datetime": "2026-01-04 10:44:09",
+      "sender": "Alex",
+      "text": "video omitted",
+      "is_call": false,
+      "is_media": true,
+      "char_count": 13,
+      "word_count": 2
+    },
+    {
+      "timestamp": 1767519854,
+      "datetime": "2026-01-04 10:44:14",
+      "sender": "Alex",
+      "text": "proof. mirror selfie at the gym",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 31,
+      "word_count": 6
+    },
+    {
+      "timestamp": 1767519880,
+      "datetime": "2026-01-04 10:44:40",
+      "sender": "Sam",
+      "text": "that could be from 2019",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 23,
+      "word_count": 5
+    },
+    {
+      "timestamp": 1767519884,
+      "datetime": "2026-01-04 10:44:44",
+      "sender": "Alex",
+      "text": "it is not from 2019",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 19,
+      "word_count": 5
+    },
+    {
+      "timestamp": 1767551421,
+      "datetime": "2026-01-04 19:30:21",
+      "sender": "Sam",
+      "text": "movie tonight?",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 14,
+      "word_count": 2
+    },
+    {
+      "timestamp": 1767551429,
+      "datetime": "2026-01-04 19:30:29",
+      "sender": "Alex",
+      "text": "yes! my place, 9",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 16,
+      "word_count": 4
+    },
+    {
+      "timestamp": 1767551433,
+      "datetime": "2026-01-04 19:30:33",
+      "sender": "Alex",
+      "text": "bring snacks",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 12,
+      "word_count": 2
+    },
+    {
+      "timestamp": 1767551435,
+      "datetime": "2026-01-04 19:30:35",
+      "sender": "Alex",
+      "text": "the good ones",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 13,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767560327,
+      "datetime": "2026-01-04 21:58:47",
+      "sender": "Sam",
+      "text": "omw, bringing the mid snacks to spite you",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 41,
+      "word_count": 8
+    },
+    {
+      "timestamp": 1767560331,
+      "datetime": "2026-01-04 21:58:51",
+      "sender": "Alex",
+      "text": "i will know. i always know",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 26,
+      "word_count": 6
+    },
+    {
+      "timestamp": 1767597300,
+      "datetime": "2026-01-05 08:15:00",
+      "sender": "Alex",
+      "text": "so. the chart is done.",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 22,
+      "word_count": 5
+    },
+    {
+      "timestamp": 1767597304,
+      "datetime": "2026-01-05 08:15:04",
+      "sender": "Alex",
+      "text": "median reply time",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 17,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767597306,
+      "datetime": "2026-01-05 08:15:06",
+      "sender": "Alex",
+      "text": "me: 12 seconds",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 14,
+      "word_count": 3
+    },
+    {
+      "timestamp": 1767597309,
+      "datetime": "2026-01-05 08:15:09",
+      "sender": "Alex",
+      "text": "you: a geological era",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 21,
+      "word_count": 4
+    },
+    {
+      "timestamp": 1767615734,
+      "datetime": "2026-01-05 13:22:14",
+      "sender": "Sam",
+      "text": "i was busy being employed",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 25,
+      "word_count": 5
+    },
+    {
+      "timestamp": 1767615750,
+      "datetime": "2026-01-05 13:22:30",
+      "sender": "Alex",
+      "text": "excuses. open the dashboard.",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 28,
+      "word_count": 4
+    },
+    {
+      "timestamp": 1767615754,
+      "datetime": "2026-01-05 13:22:34",
+      "sender": "Alex",
+      "text": "the numbers don't lie 🏆",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 23,
+      "word_count": 5
+    },
+    {
+      "timestamp": 1767615785,
+      "datetime": "2026-01-05 13:23:05",
+      "sender": "Sam",
+      "text": "...fine. rematch next month",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 27,
+      "word_count": 4
+    },
+    {
+      "timestamp": 1767615789,
+      "datetime": "2026-01-05 13:23:09",
+      "sender": "Alex",
+      "text": "deal 🐌",
+      "is_call": false,
+      "is_media": false,
+      "char_count": 6,
+      "word_count": 2
+    }
+  ]
+}

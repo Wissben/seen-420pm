@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Response Speed Exploration</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --wiss-color: #3b82f6;
+            --wiss-grad: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            --wiss-glow: rgba(59, 130, 246, 0.4);
+            --meissa-color: #ec4899;
+            --meissa-grad: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            --meissa-glow: rgba(236, 72, 153, 0.4);
+            --accent-color: #f59e0b;
+            --winner-glow: rgba(245, 158, 11, 0.3);
+            --success-color: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative background glow spots */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+            top: -100px;
+            left: -100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.12) 0%, rgba(0,0,0,0) 70%);
+            bottom: 50px;
+            right: -100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Premium Glassmorphism Card Style */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* Top Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .dataset-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dataset-badge strong {
+            color: var(--text-primary);
+        }
+
+        /* Top Banner/Verdict Area */
+        .verdict-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(20, 24, 43, 0.85) 0%, rgba(10, 12, 22, 0.95) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            box-shadow: 0 0 25px var(--winner-glow);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .verdict-info {
+            flex: 1;
+        }
+
+        .verdict-tag {
+            display: inline-block;
+            background: var(--accent-color);
+            color: #000;
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .verdict-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .verdict-description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .verdict-trophy {
+            font-size: 4.5rem;
+            filter: drop-shadow(0 0 15px rgba(245, 158, 11, 0.6));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Split layout: Controls & High-Level Comparison */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Controls Panel */
+        .controls-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--wiss-color);
+            background: rgba(255,255,255,0.1);
+            height: 6px;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .slider-value {
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            min-width: 60px;
+            text-align: right;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .option-label input {
+            accent-color: var(--wiss-color);
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+
+        /* Metric Summary Cards */
+        .metrics-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .metrics-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .user-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            border-radius: 12px;
+            padding: 1.25rem;
+            position: relative;
+        }
+
+        .user-column.wiss {
+            background: rgba(59, 130, 246, 0.03);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .user-column.meissa {
+            background: rgba(236, 72, 153, 0.03);
+            border: 1px solid rgba(236, 72, 153, 0.15);
+        }
+
+        .user-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .wiss .avatar {
+            background: var(--wiss-grad);
+            box-shadow: 0 0 10px var(--wiss-glow);
+        }
+
+        .meissa .avatar {
+            background: var(--meissa-grad);
+            box-shadow: 0 0 10px var(--meissa-glow);
+        }
+
+        .user-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .user-badge {
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 10px;
+            margin-left: auto;
+            font-weight: 600;
+        }
+
+        .wiss .user-badge {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .meissa .user-badge {
+            background: rgba(236, 72, 153, 0.2);
+            color: #f472b6;
+            border: 1px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .wiss .stat-value {
+            color: #60a5fa;
+        }
+
+        .meissa .stat-value {
+            color: #f472b6;
+        }
+
+        /* Distribution Charts Area */
+        .chart-row-double {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .chart-row-double {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-card {
+            display: flex;
+            flex-direction: column;
+            height: 350px;
+        }
+
+        .chart-card.tall {
+            height: 400px;
+        }
+
+        .chart-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Fun Insights Section */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .insight-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .insight-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .insight-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .insight-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .insight-highlight {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-top: auto;
+        }
+
+        /* Footer styling */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--card-border);
+            margin-top: 1rem;
+        }
+
+        footer a {
+            color: var(--wiss-color);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div>
+            <h1>WhatsApp Response Speed Exploration</h1>
+            <p class="subtitle" id="subtitle-names">An interactive analysis of text response times</p>
+        </div>
+        <div class="dataset-badge">
+            Dataset: <strong id="dataset-info">WhatsApp chat</strong> (<span id="total-msgs-badge">0</span> messages)
+        </div>
+    </header>
+
+    <!-- Verdict Banner -->
+    <div class="card verdict-card">
+        <div class="verdict-info">
+            <span class="verdict-tag">Analysis Verdict</span>
+            <h2 class="verdict-title" id="verdict-title">Calculating Winner...</h2>
+            <p class="verdict-description" id="verdict-desc">Analyzing response patterns and computing averages.</p>
+        </div>
+        <div class="verdict-trophy" id="verdict-trophy">📊</div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="dashboard-grid">
+        <!-- Sidebar Controls -->
+        <div class="card controls-panel">
+            <h3 class="chart-title">Analysis Filters</h3>
+
+            <!-- Method Selection -->
+            <div class="control-group">
+                <label>Reply Reference Point</label>
+                <div class="radio-group">
+                    <label class="option-label">
+                        <input type="radio" name="reference_mode" value="last" checked onchange="updateDashboard()">
+                        <div>
+                            <strong>Reply to Last Message</strong>
+                            <div class="subtitle" style="font-size: 0.75rem;">Time from sender's last message in a turn to reply</div>
+                        </div>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="reference_mode" value="first" onchange="updateDashboard()">
+                        <div>
+                            <strong>Reply to First Message</strong>
+                            <div class="subtitle" style="font-size: 0.75rem;">Time from sender's first ping to reply</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Inactivity Threshold -->
+            <div class="control-group">
+                <label>Max Inactivity Gap (Hours)</label>
+                <div class="subtitle" style="margin-top: -0.25rem; font-size: 0.75rem;">Gaps larger than this start a new thread</div>
+                <div class="slider-container">
+                    <input type="range" id="threshold-slider" min="1" max="12" value="3" step="0.5" oninput="updateThresholdLabel(this.value)" onchange="updateDashboard()">
+                    <span class="slider-value" id="threshold-val">3h</span>
+                </div>
+            </div>
+
+            <!-- Exclude Filters -->
+            <div class="control-group">
+                <label>Message Content Toggles</label>
+                <div class="checkbox-group">
+                    <label class="option-label">
+                        <input type="checkbox" id="include-media" checked onchange="updateDashboard()">
+                        <span>Include Media messages (Images, etc.)</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="checkbox" id="include-calls" onchange="updateDashboard()">
+                        <span>Include Call logs (Voice/Video)</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- High-level Metric Summaries -->
+        <div class="card metrics-summary">
+            <!-- Player 1 (filled from data) -->
+            <div class="user-column wiss">
+                <div class="user-header">
+                    <div class="avatar" id="wiss-avatar">A</div>
+                    <div class="user-name" id="wiss-name">Player 1</div>
+                    <span class="user-badge" id="wiss-pct-badge">Sender 1</span>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Median Reply Speed</div>
+                        <div class="stat-value" id="wiss-median-reply">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Conversations Started</div>
+                        <div class="stat-value" id="wiss-initiations">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Total Messages</div>
+                        <div class="stat-value" id="wiss-total-msgs">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Avg Msg Length</div>
+                        <div class="stat-value" id="wiss-avg-length">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player 2 (filled from data) -->
+            <div class="user-column meissa">
+                <div class="user-header">
+                    <div class="avatar" id="meissa-avatar">B</div>
+                    <div class="user-name" id="meissa-name">Player 2</div>
+                    <span class="user-badge" id="meissa-pct-badge">Sender 2</span>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Median Reply Speed</div>
+                        <div class="stat-value" id="meissa-median-reply">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Conversations Started</div>
+                        <div class="stat-value" id="meissa-initiations">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Total Messages</div>
+                        <div class="stat-value" id="meissa-total-msgs">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Avg Msg Length</div>
+                        <div class="stat-value" id="meissa-avg-length">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Area Row 1 -->
+    <div class="chart-row-double">
+        <div class="card chart-card">
+            <h3 class="chart-title">Reply Time Distribution <span class="subtitle">(Percentage of replies)</span></h3>
+            <div class="chart-wrapper">
+                <canvas id="distribution-chart"></canvas>
+            </div>
+        </div>
+        <div class="card chart-card">
+            <h3 class="chart-title">Median Reply Speed by Hour of Day <span class="subtitle">(Lower is faster)</span></h3>
+            <div class="chart-wrapper">
+                <canvas id="hourly-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Area Row 2 -->
+    <div class="chart-row-double">
+        <div class="card chart-card">
+            <h3 class="chart-title">Median Reply Speed by Day of Week <span class="subtitle">(Lower is faster)</span></h3>
+            <div class="chart-wrapper">
+                <canvas id="weekday-chart"></canvas>
+            </div>
+        </div>
+        <div class="card chart-card">
+            <h3 class="chart-title">Message Volume Over Time <span class="subtitle">(Weekly activity)</span></h3>
+            <div class="chart-wrapper">
+                <canvas id="volume-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fun Insights -->
+    <div class="card">
+        <h3 class="chart-title" style="margin-bottom: 1.25rem;">Conversation Quirks & Fun Facts</h3>
+        <div class="insights-grid">
+            <div class="insight-card">
+                <div class="insight-icon">💬</div>
+                <div class="insight-title">Who is more talkative?</div>
+                <div class="insight-desc">Based on total words sent over the entire chat history.</div>
+                <div class="insight-highlight" id="talkative-stat">-</div>
+            </div>
+            <div class="insight-card">
+                <div class="insight-icon">✍️</div>
+                <div class="insight-title">Longest Message</div>
+                <div class="insight-desc">The single longest message sent (character count).</div>
+                <div class="insight-highlight" id="longest-msg-stat">-</div>
+            </div>
+            <div class="insight-card">
+                <div class="insight-icon">⏳</div>
+                <div class="insight-title">Max Allowed Reply delay</div>
+                <div class="insight-desc">The longest delay counted under the current inactivity threshold.</div>
+                <div class="insight-highlight" id="longest-delay-stat">-</div>
+            </div>
+            <div class="insight-card">
+                <div class="insight-icon">⚡</div>
+                <div class="insight-title">Super Fast Replies</div>
+                <div class="insight-desc">Messages replied to in under 30 seconds.</div>
+                <div class="insight-highlight" id="fastest-reply-stat">-</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        WhatsApp Data Exploration Dashboard. Created using vanilla CSS, JavaScript & Chart.js.
+    </footer>
+</div>
+
+<!-- Load dataset -->
+<script src="data.js"></script>
+<script>
+    // Verify that data is loaded successfully
+    if (!window.chatData || !window.chatData.messages) {
+        console.error("Failed to load chat data from data.js. Make sure data.js is in the same directory.");
+        document.getElementById("verdict-title").innerText = "Error Loading Data";
+        document.getElementById("verdict-desc").innerText = "Could not find 'chatData' in data.js. Ensure the processing script ran successfully.";
+    }
+
+    // Global chart references so we can destroy/re-create them on updates
+    let distributionChart = null;
+    let hourlyChart = null;
+    let weekdayChart = null;
+    let volumeChart = null;
+
+    // The two people in the chat, detected from the data (not hardcoded).
+    // nameA gets the blue "Player 1" slot, nameB gets the pink "Player 2" slot.
+    let nameA = "Player 1";
+    let nameB = "Player 2";
+
+    // Find the two most active senders so this works for ANY exported chat.
+    function detectSenders(messages) {
+        const counts = {};
+        const order = [];
+        messages.forEach(m => {
+            if (!(m.sender in counts)) { counts[m.sender] = 0; order.push(m.sender); }
+            counts[m.sender]++;
+        });
+        order.sort((a, b) => counts[b] - counts[a]);
+        return [order[0] || "Player 1", order[1] || "Player 2"];
+    }
+
+    function formatTime(seconds) {
+        if (seconds === null || isNaN(seconds)) return "N/A";
+        if (seconds < 60) return `${Math.round(seconds)}s`;
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.round(seconds % 60);
+        if (mins < 60) {
+            return `${mins}m ${secs}s`;
+        }
+        const hrs = Math.floor(mins / 60);
+        const remainingMins = mins % 60;
+        return `${hrs}h ${remainingMins}m`;
+    }
+
+    function updateThresholdLabel(val) {
+        document.getElementById("threshold-val").innerText = `${val}h`;
+    }
+
+    // Initialize Dashboard on load
+    window.addEventListener("load", () => {
+        if (window.chatData) {
+            [nameA, nameB] = detectSenders(window.chatData.messages);
+
+            // Fill in the names/avatars/subtitle from the detected senders.
+            document.getElementById("subtitle-names").innerText =
+                `An interactive analysis of text response times between ${nameA} and ${nameB}`;
+            document.getElementById("wiss-name").innerText = nameA;
+            document.getElementById("meissa-name").innerText = nameB;
+            document.getElementById("wiss-avatar").innerText = (nameA[0] || "?").toUpperCase();
+            document.getElementById("meissa-avatar").innerText = (nameB[0] || "?").toUpperCase();
+
+            document.getElementById("total-msgs-badge").innerText = window.chatData.total_messages.toLocaleString();
+            updateDashboard();
+        }
+    });
+
+    function updateDashboard() {
+        if (!window.chatData || !window.chatData.messages) return;
+
+        // 1. Get filter inputs
+        const referenceMode = document.querySelector('input[name="reference_mode"]:checked').value;
+        const inactivityHours = parseFloat(document.getElementById("threshold-slider").value);
+        const inactivitySeconds = inactivityHours * 3600;
+        const includeMedia = document.getElementById("include-media").checked;
+        const includeCalls = document.getElementById("include-calls").checked;
+
+        const allMessages = window.chatData.messages;
+
+        // 2. Filter messages
+        const filteredMessages = allMessages.filter(msg => {
+            if (!includeMedia && msg.is_media) return false;
+            if (!includeCalls && msg.is_call) return false;
+            return true;
+        });
+
+        // 3. Group messages into turns
+        const turns = [];
+        for (let i = 0; i < filteredMessages.length; i++) {
+            const msg = filteredMessages[i];
+            const sender = msg.sender;
+            const timestamp = msg.timestamp;
+
+            if (turns.length === 0 || turns[turns.length - 1].sender !== sender) {
+                turns.push({
+                    sender: sender,
+                    first_timestamp: timestamp,
+                    last_timestamp: timestamp,
+                    messages: [msg]
+                });
+            } else {
+                const currentTurn = turns[turns.length - 1];
+                currentTurn.messages.push(msg);
+                currentTurn.last_timestamp = timestamp;
+            }
+        }
+
+        // 4. Calculate response times and conversational initiations
+        const replies = {
+            [nameA]: [],
+            [nameB]: []
+        };
+        const initiations = {
+            [nameA]: 0,
+            [nameB]: 0
+        };
+
+        // Also track general user text stats
+        const msgCounts = { [nameA]: 0, [nameB]: 0 };
+        const wordCounts = { [nameA]: 0, [nameB]: 0 };
+        const charCounts = { [nameA]: 0, [nameB]: 0 };
+        let longestMsg = { char_count: 0, sender: "", text: "" };
+        let superFastReplies = { [nameA]: 0, [nameB]: 0 };
+
+        // Basic message counts based on raw filters
+        filteredMessages.forEach(msg => {
+            if (msgCounts[msg.sender] !== undefined) {
+                msgCounts[msg.sender]++;
+                wordCounts[msg.sender] += msg.word_count || 0;
+                charCounts[msg.sender] += msg.char_count || 0;
+
+                if ((msg.char_count || 0) > longestMsg.char_count) {
+                    longestMsg = {
+                        char_count: msg.char_count,
+                        sender: msg.sender,
+                        text: msg.text
+                    };
+                }
+            }
+        });
+
+        // Parse hourly response lists and weekday response lists
+        const hourlyReplies = {
+            [nameA]: Array.from({ length: 24 }, () => []),
+            [nameB]: Array.from({ length: 24 }, () => [])
+        };
+        const weekdayReplies = {
+            [nameA]: Array.from({ length: 7 }, () => []),
+            [nameB]: Array.from({ length: 7 }, () => [])
+        };
+
+        let maxDelayObserved = 0;
+
+        for (let i = 1; i < turns.length; i++) {
+            const prevTurn = turns[i - 1];
+            const currTurn = turns[i];
+            const replier = currTurn.sender;
+
+            // Only compute between the two detected senders
+            if (replies[replier] === undefined) continue;
+
+            const refTime = (referenceMode === 'first') ? prevTurn.first_timestamp : prevTurn.last_timestamp;
+            const replyTime = currTurn.first_timestamp;
+            const delay = replyTime - refTime;
+
+            if (delay < 0) {
+                // Ignore negative delays which could arise from minor file exporting timestamp inconsistencies
+                continue;
+            }
+
+            if (delay < inactivitySeconds) {
+                replies[replier].push(delay);
+                if (delay > maxDelayObserved) {
+                    maxDelayObserved = delay;
+                }
+                if (delay <= 30) {
+                    superFastReplies[replier]++;
+                }
+
+                // Group by hour (local time)
+                // We use the replier's reply date
+                const replyDate = new Date(replyTime * 1000);
+                const hour = replyDate.getHours();
+                const day = replyDate.getDay(); // 0 is Sunday, 6 is Saturday
+
+                hourlyReplies[replier][hour].push(delay);
+                weekdayReplies[replier][day].push(delay);
+            } else {
+                initiations[replier]++;
+            }
+        }
+
+        // 5. Compute median, mean, and distributions
+        const getMedian = (arr) => {
+            if (arr.length === 0) return null;
+            const sorted = [...arr].sort((a, b) => a - b);
+            const mid = Math.floor(sorted.length / 2);
+            return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+        };
+
+        const getMean = (arr) => {
+            if (arr.length === 0) return null;
+            return arr.reduce((a, b) => a + b, 0) / arr.length;
+        };
+
+        const wissMedian = getMedian(replies[nameA]);
+        const meissaMedian = getMedian(replies[nameB]);
+
+        const wissMean = getMean(replies[nameA]);
+        const meissaMean = getMean(replies[nameB]);
+
+        // Buckets: <1m, 1-5m, 5-15m, 15-60m, 1h+
+        const getBuckets = (arr) => {
+            const counts = [0, 0, 0, 0, 0];
+            arr.forEach(val => {
+                if (val < 60) counts[0]++;
+                else if (val < 300) counts[1]++;
+                else if (val < 900) counts[2]++;
+                else if (val < 3600) counts[3]++;
+                else counts[4]++;
+            });
+            const total = arr.length || 1;
+            return counts.map(c => (c / total) * 100);
+        };
+
+        const wissBuckets = getBuckets(replies[nameA]);
+        const meissaBuckets = getBuckets(replies[nameB]);
+
+        // Group hourly medians
+        const wissHourlyMedians = hourlyReplies[nameA].map(arr => getMedian(arr));
+        const meissaHourlyMedians = hourlyReplies[nameB].map(arr => getMedian(arr));
+
+        // Group weekday medians
+        const wissWeekdayMedians = weekdayReplies[nameA].map(arr => getMedian(arr));
+        const meissaWeekdayMedians = weekdayReplies[nameB].map(arr => getMedian(arr));
+
+        // Volume over time (group by week start)
+        const weeklyVolume = {};
+        filteredMessages.forEach(msg => {
+            if (msg.timestamp === 0) return;
+            const d = new Date(msg.timestamp * 1000);
+            // Get start of week (Sunday)
+            const day = d.getDay();
+            const diff = d.getDate() - day;
+            const weekStart = new Date(d.setDate(diff));
+            const weekKey = weekStart.toISOString().split('T')[0];
+
+            if (!weeklyVolume[weekKey]) {
+                weeklyVolume[weekKey] = { [nameA]: 0, [nameB]: 0 };
+            }
+            if (weeklyVolume[weekKey][msg.sender] !== undefined) {
+                weeklyVolume[weekKey][msg.sender]++;
+            }
+        });
+
+        const sortedWeekKeys = Object.keys(weeklyVolume).sort();
+        const volumeWissData = sortedWeekKeys.map(k => weeklyVolume[k][nameA]);
+        const volumeMeissaData = sortedWeekKeys.map(k => weeklyVolume[k][nameB]);
+
+        // 6. Update HTML elements
+        // Names & Badges
+        document.getElementById("wiss-total-msgs").innerText = msgCounts[nameA].toLocaleString();
+        document.getElementById("meissa-total-msgs").innerText = msgCounts[nameB].toLocaleString();
+
+        document.getElementById("wiss-initiations").innerText = initiations[nameA].toLocaleString();
+        document.getElementById("meissa-initiations").innerText = initiations[nameB].toLocaleString();
+
+        document.getElementById("wiss-median-reply").innerText = formatTime(wissMedian);
+        document.getElementById("meissa-median-reply").innerText = formatTime(meissaMedian);
+
+        const wissAvgLen = msgCounts[nameA] ? Math.round(charCounts[nameA] / msgCounts[nameA]) : 0;
+        const meissaAvgLen = msgCounts[nameB] ? Math.round(charCounts[nameB] / msgCounts[nameB]) : 0;
+        document.getElementById("wiss-avg-length").innerText = `${wissAvgLen} chars`;
+        document.getElementById("meissa-avg-length").innerText = `${meissaAvgLen} chars`;
+
+        const totalFiltered = filteredMessages.length;
+        const wissPct = totalFiltered ? Math.round((msgCounts[nameA] / totalFiltered) * 100) : 0;
+        const meissaPct = totalFiltered ? Math.round((msgCounts[nameB] / totalFiltered) * 100) : 0;
+        document.getElementById("wiss-pct-badge").innerText = `${wissPct}% of chat`;
+        document.getElementById("meissa-pct-badge").innerText = `${meissaPct}% of chat`;
+
+        // Update Verdict Card
+        const verdictTitle = document.getElementById("verdict-title");
+        const verdictDesc = document.getElementById("verdict-desc");
+        const verdictTrophy = document.getElementById("verdict-trophy");
+
+        if (wissMedian === null || meissaMedian === null) {
+            verdictTitle.innerText = "Insufficient Data";
+            verdictDesc.innerText = "Please adjust the filters. Not enough responses were found with these settings.";
+            verdictTrophy.innerText = "❌";
+        } else {
+            const difference = Math.abs(wissMedian - meissaMedian);
+            if (wissMedian < meissaMedian) {
+                const ratio = (meissaMedian / wissMedian).toFixed(1);
+                verdictTitle.innerText = `${nameA} responds ${ratio}x faster!`;
+                verdictDesc.innerHTML = `<strong>${nameA} wins!</strong> Their median reply time is <strong>${formatTime(wissMedian)}</strong>, compared to ${nameB}'s <strong>${formatTime(meissaMedian)}</strong>. ${nameA} answers messages <strong>${formatTime(difference)}</strong> faster on average.`;
+                verdictTrophy.innerText = "🏆";
+            } else if (meissaMedian < wissMedian) {
+                const ratio = (wissMedian / meissaMedian).toFixed(1);
+                verdictTitle.innerText = `${nameB} responds ${ratio}x faster!`;
+                verdictDesc.innerHTML = `<strong>${nameB} wins!</strong> Their median reply time is <strong>${formatTime(meissaMedian)}</strong>, compared to ${nameA}'s <strong>${formatTime(wissMedian)}</strong>. ${nameB} answers messages <strong>${formatTime(difference)}</strong> faster on average.`;
+                verdictTrophy.innerText = "👑";
+            } else {
+                verdictTitle.innerText = "It's an exact tie!";
+                verdictDesc.innerHTML = `Both ${nameA} and ${nameB} have a median reply time of <strong>${formatTime(wissMedian)}</strong>. Incredible coordination!`;
+                verdictTrophy.innerText = "🤝";
+            }
+        }
+
+        // Update Quirks/Fun Facts
+        // Who is more talkative
+        const talkativeStat = document.getElementById("talkative-stat");
+        const totalWords = wordCounts[nameA] + wordCounts[nameB];
+        if (totalWords > 0) {
+            const wissWordPct = Math.round((wordCounts[nameA] / totalWords) * 100);
+            const meissaWordPct = 100 - wissWordPct;
+            if (wordCounts[nameA] > wordCounts[nameB]) {
+                talkativeStat.innerHTML = `${nameA} (${wissWordPct}%)<br><span style="font-size:0.75rem; color:var(--text-secondary); font-weight:normal;">${wordCounts[nameA].toLocaleString()} words vs ${wordCounts[nameB].toLocaleString()}</span>`;
+            } else {
+                talkativeStat.innerHTML = `${nameB} (${meissaWordPct}%)<br><span style="font-size:0.75rem; color:var(--text-secondary); font-weight:normal;">${wordCounts[nameB].toLocaleString()} words vs ${wordCounts[nameA].toLocaleString()}</span>`;
+            }
+        } else {
+            talkativeStat.innerText = "N/A";
+        }
+
+        // Longest message
+        const longestMsgStat = document.getElementById("longest-msg-stat");
+        if (longestMsg.char_count > 0) {
+            longestMsgStat.innerHTML = `${longestMsg.sender}<br><span style="font-size:0.75rem; color:var(--text-secondary); font-weight:normal;">${longestMsg.char_count} characters (${longestMsg.text.split(' ').length} words)</span>`;
+        } else {
+            longestMsgStat.innerText = "N/A";
+        }
+
+        // Max delay allowed
+        document.getElementById("longest-delay-stat").innerText = formatTime(maxDelayObserved);
+
+        // Super fast replies
+        const fastestReplyStat = document.getElementById("fastest-reply-stat");
+        fastestReplyStat.innerHTML = `${nameA}: ${superFastReplies[nameA]} | ${nameB}: ${superFastReplies[nameB]}<br><span style="font-size:0.75rem; color:var(--text-secondary); font-weight:normal;">Replied in under 30 seconds</span>`;
+
+        // 7. Render/Update Charts
+        renderDistributionChart(wissBuckets, meissaBuckets);
+        renderHourlyChart(wissHourlyMedians, meissaHourlyMedians);
+        renderWeekdayChart(wissWeekdayMedians, meissaWeekdayMedians);
+        renderVolumeChart(sortedWeekKeys, volumeWissData, volumeMeissaData);
+    }
+
+    // --- Chart.js Configuration & Styling ---
+    // Helper to get nice CSS variables in JS
+    const style = getComputedStyle(document.documentElement);
+    const wissColor = style.getPropertyValue('--wiss-color').trim() || '#3b82f6';
+    const meissaColor = style.getPropertyValue('--meissa-color').trim() || '#ec4899';
+    const textSec = style.getPropertyValue('--text-secondary').trim() || '#9ca3af';
+
+    function renderDistributionChart(wissData, meissaData) {
+        if (distributionChart) distributionChart.destroy();
+
+        const ctx = document.getElementById('distribution-chart').getContext('2d');
+        distributionChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['< 1 min', '1-5 min', '5-15 min', '15-60 min', '1 hr+'],
+                datasets: [
+                    {
+                        label: nameA,
+                        data: wissData,
+                        backgroundColor: 'rgba(59, 130, 246, 0.75)',
+                        borderColor: '#3b82f6',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    },
+                    {
+                        label: nameB,
+                        data: meissaData,
+                        backgroundColor: 'rgba(236, 72, 153, 0.75)',
+                        borderColor: '#ec4899',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#f3f4f6', font: { family: 'Inter' } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.dataset.label}: ${context.raw.toFixed(1)}%`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#9ca3af' }
+                    },
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: {
+                            color: '#9ca3af',
+                            callback: function(value) { return value + '%'; }
+                        },
+                        title: { display: true, text: 'Percentage of Responses', color: '#9ca3af' }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderHourlyChart(wissData, meissaData) {
+        if (hourlyChart) hourlyChart.destroy();
+
+        // Convert delay seconds to minutes for readability
+        const wissMin = wissData.map(val => val !== null ? val / 60 : null);
+        const meissaMin = meissaData.map(val => val !== null ? val / 60 : null);
+
+        const ctx = document.getElementById('hourly-chart').getContext('2d');
+        hourlyChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: Array.from({ length: 24 }, (_, i) => `${i}:00`),
+                datasets: [
+                    {
+                        label: nameA,
+                        data: wissMin,
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.3,
+                        borderWidth: 3,
+                        spanGaps: true,
+                        pointBackgroundColor: '#3b82f6'
+                    },
+                    {
+                        label: nameB,
+                        data: meissaMin,
+                        borderColor: '#ec4899',
+                        backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                        tension: 0.3,
+                        borderWidth: 3,
+                        spanGaps: true,
+                        pointBackgroundColor: '#ec4899'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#f3f4f6' }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                if (context.raw === null) return `${context.dataset.label}: N/A`;
+                                const valSec = context.raw * 60;
+                                return `${context.dataset.label}: ${formatTime(valSec)}`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#9ca3af' }
+                    },
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: {
+                            color: '#9ca3af',
+                            callback: function(value) { return value + 'm'; }
+                        },
+                        title: { display: true, text: 'Median Delay (Minutes)', color: '#9ca3af' }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderWeekdayChart(wissData, meissaData) {
+        if (weekdayChart) weekdayChart.destroy();
+
+        // Convert to minutes
+        const wissMin = wissData.map(val => val !== null ? val / 60 : null);
+        const meissaMin = meissaData.map(val => val !== null ? val / 60 : null);
+
+        const ctx = document.getElementById('weekday-chart').getContext('2d');
+        weekdayChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                datasets: [
+                    {
+                        label: nameA,
+                        data: wissMin,
+                        backgroundColor: 'rgba(59, 130, 246, 0.75)',
+                        borderColor: '#3b82f6',
+                        borderWidth: 1.5,
+                        borderRadius: 4
+                    },
+                    {
+                        label: nameB,
+                        data: meissaMin,
+                        backgroundColor: 'rgba(236, 72, 153, 0.75)',
+                        borderColor: '#ec4899',
+                        borderWidth: 1.5,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#f3f4f6' }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                if (context.raw === null) return `${context.dataset.label}: N/A`;
+                                const valSec = context.raw * 60;
+                                return `${context.dataset.label}: ${formatTime(valSec)}`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#9ca3af' }
+                    },
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: {
+                            color: '#9ca3af',
+                            callback: function(value) { return value + 'm'; }
+                        },
+                        title: { display: true, text: 'Median Delay (Minutes)', color: '#9ca3af' }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderVolumeChart(labels, wissData, meissaData) {
+        if (volumeChart) volumeChart.destroy();
+
+        // Format date labels slightly to look nicer (e.g. "Jan 05")
+        const formattedLabels = labels.map(l => {
+            const d = new Date(l);
+            return d.toLocaleDateString('en-US', { month: 'short', day: '2-digit' });
+        });
+
+        const ctx = document.getElementById('volume-chart').getContext('2d');
+        volumeChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: formattedLabels,
+                datasets: [
+                    {
+                        label: nameA,
+                        data: wissData,
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        tension: 0.2,
+                        pointRadius: 2
+                    },
+                    {
+                        label: nameB,
+                        data: meissaData,
+                        borderColor: '#ec4899',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        tension: 0.2,
+                        pointRadius: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#f3f4f6' }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.03)' },
+                        ticks: { color: '#9ca3af', maxTicksLimit: 8 }
+                    },
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#9ca3af' },
+                        title: { display: true, text: 'Messages per Week', color: '#9ca3af' }
+                    }
+                }
+            }
+        });
+    }
+</script>
+</body>
+</html>
