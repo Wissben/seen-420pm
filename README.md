@@ -1,62 +1,51 @@
-# 📱 WhatsApp Response Speed Exploration
+# WhatsApp Response Speed Exploration
 
-> Settling, once and for all, who actually replies faster — with **data**, not vibes.
+A small dashboard that takes an exported WhatsApp chat and shows who replies faster. Built for two-person chats where this is a recurring argument.
 
-You know the argument. "I *always* reply first." "No you don't, you leave me on read for HOURS." "That was ONE time." This project takes your exported WhatsApp chat, crunches the numbers, and crowns a winner so you never have to argue again.
+## What it shows
 
-(You will still argue. But now there's a chart.)
+A single page you open in your browser:
 
----
+- A verdict on who's the faster texter
+- Median reply speed per person
+- Total messages and conversations started
+- Average message length
+- A few extra stats (most talkative, longest message, fastest replies)
 
-## ✨ What you get
+There are filters to set the inactivity gap, switch the reply reference point, and include or exclude media and call logs.
 
-A single-page dashboard that opens in your browser and tells you, among other things:
+## Files
 
-- 🏆 **The Verdict** — a definitive ruling on who's the faster texter
-- ⏱️ **Median Reply Speed** — per person, because averages lie when someone falls asleep mid-conversation
-- 💬 **Total Messages** — who's actually doing the heavy lifting here
-- 🗣️ **Conversations Started** — who slides in first
-- 📏 **Average Message Length** — paragraphs vs. "k"
-- 🎉 **Conversation Quirks & Fun Facts** — the petty little stats that win arguments
+| File | Purpose |
+|------|---------|
+| `sample_chat.txt` | A fake demo chat so you can try it right away |
+| `_chat.txt` | Your real WhatsApp export (you add this; it's git-ignored) |
+| `process_chat.py` | Parses a chat export into JSON/JS |
+| `chat_data.json` | The processed data |
+| `data.js` | The same data wrapped for the browser, so `index.html` loads without a server |
+| `index.html` | The dashboard |
 
-Plus filters so you can slice the data and conveniently exclude the time you were "definitely asleep."
+The repo ships with `data.js` already built from `sample_chat.txt`, so you can open `index.html` and look around before importing your own chat.
 
----
+## Setup
 
-## 🧰 What's in the box
+1. Install [uv](https://github.com/astral-sh/uv):
 
-| File | What it does |
-|------|--------------|
-| `sample_chat.txt` | Fake demo chat so you can try it in 10 seconds |
-| `_chat.txt` | *Your* real WhatsApp export (you add this — it's git-ignored, stays private) |
-| `process_chat.py` | Parses a chat into clean JSON/JS |
-| `chat_data.json` | The processed data, human-readable |
-| `data.js` | Same data, wrapped for the browser (dodges CORS drama) |
-| `index.html` | The dashboard. The main event. |
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
 
-The repo ships with `data.js` already built from `sample_chat.txt`, so **you can just open `index.html` right now** and poke around before importing anything.
+2. Create the environment:
 
----
+   ```bash
+   uv sync
+   ```
 
-## 🚀 Quick start
+   There are no dependencies; `process_chat.py` only uses the standard library. This just sets up the virtual environment.
 
-### 1. Get [uv](https://github.com/astral-sh/uv) (the fast Python thing)
+## Try the demo
 
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-### 2. Set up the environment
-
-```bash
-uv sync
-```
-
-That's it. No dependencies to install — `process_chat.py` runs on pure standard library, like the good old days. The command just creates the virtual environment and you're ready.
-
-### 3. Try it with the fake data first 🎮
-
-Want to see what you're getting into? Just open `index.html` — it already ships with a built-in demo chat between **Alex 🏎️** (replies in 12 seconds) and **Sam 🐌** (replies in a geological era). Spoiler: Sam loses.
+Open `index.html` in your browser. It comes with a sample chat between Alex and Sam.
 
 ```bash
 open index.html        # macOS
@@ -64,42 +53,31 @@ xdg-open index.html    # Linux
 start index.html       # Windows
 ```
 
-If you want to regenerate the demo data from scratch:
+To rebuild the demo data from the sample:
 
 ```bash
 uv run process_chat.py sample_chat.txt
 ```
 
-### 4. Bring your own chat 🍿
+## Use your own chat
 
-In WhatsApp: open the chat → tap the contact name → **Export Chat** → **Without Media** → save the `.txt` and drop it in this folder as `_chat.txt`.
+1. In WhatsApp: open the chat, tap the contact name, choose Export Chat, then Without Media. Export without media so the file stays small and parses cleanly.
 
-> ⚠️ **Heads up:** export the chat *without media*. We only care about who typed fastest, not your 400 memes.
->
-> 🔒 Your `_chat.txt` is **git-ignored** — it stays on your machine and never gets pushed. Snoop in peace.
+2. Save the resulting `.txt` in this folder as `_chat.txt`. It's git-ignored, so it stays on your machine.
 
-Then process it (no argument = it uses `_chat.txt` by default):
+3. Process it (no argument means it reads `_chat.txt`):
 
-```bash
-uv run process_chat.py
-```
+   ```bash
+   uv run process_chat.py
+   ```
 
-You'll see something triumphant like:
+4. Refresh `index.html`. The dashboard now reflects your chat.
 
-```
-✅ Processed 16837 messages from '_chat.txt'.
-   → chat_data.json and data.js updated. Open index.html to see the verdict.
-```
+The two people are detected automatically from the data, so you don't need to configure names.
 
-### 5. Refresh the dashboard
+## Customizing names
 
-Reopen (or refresh) `index.html`. The verdict is now based on *your* chat. May the fastest thumb win. 🏆
-
----
-
-## ⚙️ Customizing the contestants
-
-WhatsApp sender names are often messy (emojis, phone numbers, full legal names). Open `process_chat.py` and tweak the `SENDER_MAP` near the top:
+WhatsApp sender names can be messy (emojis, phone numbers, full names). To clean them up, edit `SENDER_MAP` near the top of `process_chat.py`:
 
 ```python
 SENDER_MAP = {
@@ -109,33 +87,23 @@ SENDER_MAP = {
 }
 ```
 
-Put the names **exactly as they appear in the export** on the left, and whatever you want shown on the dashboard on the right. Anyone you don't list just shows up as-is, so you can even leave it empty. Re-run the script and you're set.
+Put the name exactly as it appears in the export on the left, and the display name on the right. Anyone not listed is shown as-is, so you can leave this empty. Re-run the script after changing it.
 
----
+## How a reply is measured
 
-## 🧠 What counts as a "reply"?
+A reply is a message sent after the other person's turn. The gap between the two is the reply time. The dashboard uses the median rather than the mean, so one long overnight gap doesn't skew someone's number.
 
-A reply is when one person sends a message after the *other* person spoke. The gap between those two is the reply time. We use the **median** instead of the average because one person passing out at 3 AM shouldn't make them look like they take 7 hours to respond to everything.
+The parser also handles:
 
-The script also quietly handles:
-- 📞 Call logs (voice/video/missed) — flagged, not counted as chatter
-- 🖼️ "image/video/audio omitted" placeholders — flagged as media
-- 🔒 That "Messages and calls are end-to-end encrypted" notice — ignored, obviously
+- Call logs (voice, video, missed) — flagged, not counted as messages
+- "image/video/audio omitted" placeholders — flagged as media
+- The end-to-end encryption notice — ignored
 
----
+## Troubleshooting
 
-## 🩹 Troubleshooting
+- Chat shows 0 messages: WhatsApp's export format varies by phone and locale. The parser expects lines like `[05/01/2026, 7:06:09 PM] Name: text`. If yours differs, adjust the date regex in `process_chat.py`.
+- Dashboard is blank: make sure `data.js` exists and that you re-ran the script after adding a new `_chat.txt`.
 
-- **"My chat shows 0 messages"** — WhatsApp's export format varies by phone/locale. The parser expects lines like `[05/01/2026, 7:06:09 PM] Name: text`. If yours looks different, the date regex in `process_chat.py` may need a tweak.
-- **"The dashboard is blank"** — make sure `data.js` exists and you re-ran the script after dropping in a new `_chat.txt`.
-- **"It says I'm slower"** — skill issue. Reply faster.
+## Privacy
 
----
-
-## 📝 A note on privacy
-
-Your chat never leaves your computer. No servers, no uploads, no cloud — just you, some Python, and the cold hard truth about your texting habits. What you do with the verdict is between you and your group chat.
-
----
-
-Made with ❤️, mild competitiveness, and an unhealthy need to be right.
+Everything runs locally. Nothing is uploaded; the chat stays on your machine.
