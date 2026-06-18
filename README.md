@@ -2,6 +2,16 @@
 
 A small dashboard that takes an exported WhatsApp chat and shows who replies faster. Built for two-person chats where this is a recurring argument.
 
+## Screenshots
+
+Verdict, filters, and per-person stats:
+
+![Verdict and stats](examples/image_1.png)
+
+Reply-time charts:
+
+![Charts](examples/image_2.png)
+
 ## What it shows
 
 A single page you open in your browser:
